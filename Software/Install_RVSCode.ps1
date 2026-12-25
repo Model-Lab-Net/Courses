@@ -44,17 +44,12 @@ if (-not (Test-Path -Path "C:\temp")) { New-Item -Path "C:\temp" -ItemType Direc
 Set-Location -Path "C:\temp"
 
 # Get 7zip
-if (-not (Test-Path -Path "C:\temp\7.zip")) {
     Invoke-WebRequest -Uri "https://www.7-zip.org/a/7za920.zip" -OutFile "C:\temp\7za.zip"
     Invoke-WebRequest -Uri "https://github.com/ip7z/7zip/releases/download/26.03/7z2603-x64.exe" -OutFile "C:\temp\7zip.exe"
-    & "C:\temp\wget.exe" --no-verbose --show-progress -O "C:\temp\7za.zip" "https://www.7-zip.org/a/7za920.zip"
-    & "C:\temp\wget.exe" --no-verbose --show-progress -O "C:\temp\7zip.7z" "https://github.com/ip7z/7zip/releases/download/26.03/7z2603-x64.exe"
-}
 
-if (-not (Test-Path -Path "C:\temp\7za.exe")) {
     & Expand-Archive -Path "C:\temp\7za.zip" -DestinationPath "C:\temp\7za" -Force
     & "C:\temp\7za\7za.exe" x "C:\temp\7zip.exe" -o"C:\Temp" -y -mmt=on
-}
+
 
 <## Get CURL
 if (-not (Test-Path -Path "C:\temp\curl.zip")) {
@@ -80,15 +75,11 @@ if (-not (Test-Path -Path "C:\temp\wget.exe")) {
 #>
 
 #Get ARIA2
-if (-not (Test-Path -Path "C:\temp\aria2.zip")) {
     Invoke-WebRequest -Uri "https://github.com/aria2/aria2/releases/download/release-$ARIA_VERSION/aria2-$ARIA_VERSION-win-64bit-build1.zip" -OutFile "C:\temp\aria2.zip"
-}
 
-if (-not (Test-Path -Path "C:\temp\aria2.zip")) {
-    # Expand-Archive -Path "C:\temp\aria2.zip" -DestinationPath "C:\temp" -Force
     & "C:\temp\7z.exe" x "C:\temp\aria2.zip" -o"c:\temp" -y -mmt=on -bso0 -bsp0
     Move-Item -Path "C:\temp\aria2-$ARIA_VERSION-win-64bit-build1\*.*" -Destination "C:\temp" -Force
-}
+
 
 
 
@@ -119,12 +110,11 @@ if (-not (Test-Path -Path "C:\temp\r.exe")) {
 }
 #>
 
-if (-not (Test-Path -Path "c:\RVSCode\R\bin")) {
-    Start-Process -Verb RunAs -FilePath "C:\temp\r.exe" -ArgumentList "/SILENT", "/NORESTART", "/MERGETASKS=!desktopicon", "/SP-", "/DIR=`"c:\RVSCode\R`"" -Wait
-}
+Start-Process -Verb RunAs -FilePath "C:\temp\r.exe" -ArgumentList "/SILENT", "/NORESTART", "/MERGETASKS=!desktopicon", "/SP-", "/DIR=`"c:\RVSCode\R`"" -Wait
 
-Copy-Item -Path "c:\RVSCode\R\bin\Rblas.dll" -Destination "c:\RVSCode\R\library\stats\libs" -Force
-Copy-Item -Path "c:\RVSCode\R\bin\Rlapack.dll" -Destination "c:\RVSCode\R\library\stats\libs" -Force
+
+Copy-Item -Path "c:\RVSCode\R\bin\x64\Rblas.dll" -Destination "c:\RVSCode\R\library\stats\libs" -Force
+Copy-Item -Path "c:\RVSCode\R\bin\x64\Rlapack.dll" -Destination "c:\RVSCode\R\library\stats\libs" -Force
 Copy-Item -Path "c:\RVSCode\R\bin\x64\Rblas.dll" -Destination "c:\RVSCode\R\library\stats\x64\libs" -Force
 Copy-Item -Path "c:\RVSCode\R\bin\x64\Rlapack.dll" -Destination "c:\RVSCode\R\library\stats\x64\libs" -Force
 
@@ -145,11 +135,10 @@ if (-not (Test-Path -Path "C:\temp\RVSCode.zip")) {
 }
 #>
 
-if (-not (Test-Path -Path "C:\RVSCode\code.exe")) {
     New-Item -Path "C:\RVSCode" -ItemType Directory -Force
     # Expand-Archive -Path "C:\temp\vscode.zip" -DestinationPath "C:\RVSCode"
     & "C:\temp\7zg.exe" x "C:\temp\vscode.zip" -o"C:\RVSCode" -y -mmt=on -bso0 -bsp0
-}
+
 
 # Make folders for main course files
 New-Item -Path "C:\RVSCode\data\user-data\User" -ItemType Directory -Force
@@ -188,10 +177,14 @@ $settingsJson | Out-File -FilePath "C:\RVSCode\data\user-data\User\settings.json
 # Add extensions to VSCode
 & "C:\RVSCode\bin\code.cmd" --install-extension github.copilot --force > $null 2>&1
 # & "C:\RVSCode\bin\code.exe" --install-extension github.copilot-chat
-    & "c:\temp\curl.exe" -L "https://github.com/REditorSupport/vscode-R/releases/download/latest/vscode-R.vsix" -o "c:\temp\vscode-R.vsix"
-    & "C:\RVSCode\bin\code.cmd" --install-extension "c:\temp\vscode-R.vsix" --force
+& "C:\RVSCode\bin\code.cmd" --install-extension reditorsupport.r-syntax --force > $null 2>&1
 & "C:\RVSCode\bin\code.cmd" --install-extension rdebugger.r-debugger --force > $null 2>&1
 & "C:\RVSCode\bin\code.cmd" --install-extension rlang.r --force > $null 2>&1
+& "C:\RVSCode\bin\code.cmd" --install-extension pkief.material-icon-themer --force > $null 2>&1
+& "C:\RVSCode\bin\code.cmd" --install-extension esbenp.prettier-vscode --force > $null 2>&1
+& "C:\RVSCode\bin\code.cmd" --install-extension robinreiche.csv-grid-editor --force > $null 2>&1
+
+
 
 # Download first script to initialize for course
 & "C:\temp\curl.exe" --progress-bar -o "C:\RVSCode\Course\Initialize_R.Rmd" "https://raw.githubusercontent.com/Model-Lab-Net/Courses/refs/heads/main/Epi/!Initialize_R_for_Epi.Rmd"
