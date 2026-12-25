@@ -156,14 +156,14 @@ New-Item -Path "C:\RVSCode\Course\EpiData" -ItemType Directory -Force
 # Set settings.json for R in VSCode
 $settingsJson = @"
 {
-    "r.rpath.windows": "C:\\RVSCode\\R\\bin\\\R.exe",
+    "r.rpath.windows": "C:\\RVSCode\\R\\bin\\R.exe",
     "editor.dropIntoEditor.preferences": [],
     "r.rterm.option": [
         "--r-binary=C:\\RVSCode\\R\\bin\\R.exe",
         "--no-save",
         "--no-restore"
     ],
-    "r.rterm.windows": "C:\\RVSCode\\R\\bin\\\R.exe",
+    "r.rterm.windows": "C:\\RVSCode\\R\\bin\\R.exe",
     "r.bracketedPaste": true,
     "r.sessionWatcher": true,
     "r.plot.useHttpgd": true,
