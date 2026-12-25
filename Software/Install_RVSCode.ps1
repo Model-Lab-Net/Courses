@@ -181,8 +181,8 @@ $settingsJson | Out-File -FilePath "C:\RVSCode\data\user-data\User\settings.json
 # Add extensions to VSCode
 & "C:\RVSCode\bin\code.cmd" --install-extension github.copilot --force > $null 2>&1
 # & "C:\RVSCode\bin\code.exe" --install-extension github.copilot-chat
-vscode-R.vsix
 & "C:\RVSCode\bin\code.cmd" --install-extension vscode-R.vsix --force > $null 2>&1
+& "C:\RVSCode\bin\code.cmd" --install-extension reditorsupport.r --force > $null 2>&1
 & "C:\RVSCode\bin\code.cmd" --install-extension reditorsupport.r-syntax --force > $null 2>&1
 & "C:\RVSCode\bin\code.cmd" --install-extension rdebugger.r-debugger --force > $null 2>&1
 & "C:\RVSCode\bin\code.cmd" --install-extension rlang.r --force > $null 2>&1
@@ -193,6 +193,8 @@ vscode-R.vsix
 
 
 # Download first script to initialize for course
+Invoke-WebRequest -Uri "https://raw.githubusercontent.com/Model-Lab-Net/Courses/refs/heads/main/Epi/!Initialize_R_for_Epi.Rmd" -OutFile "C:\RVSCode\Course\Initialize_R.Rmd"
+
 & "C:\temp\curl.exe" --progress-bar -o "C:\RVSCode\Course\Initialize_R.Rmd" "https://raw.githubusercontent.com/Model-Lab-Net/Courses/refs/heads/main/Epi/!Initialize_R_for_Epi.Rmd"
 #& "C:\temp\wget.exe" --no-verbose --show-progress -O "C:\RVSCode\Course\Initialize_R.Rmd" "https://raw.githubusercontent.com/Model-Lab-Net/Courses/refs/heads/main/Epi/!Initialize_R_for_Epi.Rmd"
 
