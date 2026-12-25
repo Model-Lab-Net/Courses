@@ -122,6 +122,7 @@ Copy-Item -Path "c:\RVSCode\R\bin\x64\Rlapack.dll" -Destination "c:\RVSCode\R\li
 & "C:\RVSCode\R\bin\R.exe" -e "install.packages('jsonlite', lib = .Library, repos='https://cloud.r-project.org')"
 & "C:\RVSCode\R\bin\R.exe" -e "install.packages('jgd', repos='https://cloud.r-project.org)"
 & "C:\RVSCode\R\bin\R.exe" -e "install.packages('vscDebugger', repos = 'https://manuelhentschel.r-universe.dev')"
+& "C:\RVSCode\R\bin\R.exe" -e "install.packages('lintr', repos='https://cloud.r-project.org')"
 
 & "C:\RVSCode\R\bin\R.exe" -e "install.packages('remotes', repos='https://cloud.r-project.org')"
 #& "C:\RVSCode\R\bin\R.exe" -e "remotes::install_github('REditorSupport/vscode-R/sess')"
