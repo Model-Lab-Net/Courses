@@ -259,5 +259,10 @@ $rs.Save()
 Write-Output "Cleaning up..."
 Remove-Item "C:\temp\*" -Recurse -Force -ErrorAction SilentlyContinue
 
+
+Write-Host "Press any key to continue..." -NoNewline
+$null = $Host.UI.RawUI.ReadKey("NoEcho,IncludeKeyDown")
+
+
 # Pause for 15 seconds before exiting
 Start-Sleep -Seconds 15
