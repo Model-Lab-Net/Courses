@@ -32,7 +32,7 @@ Write-Host "Running with administrative privileges!" -ForegroundColor Green
 
 
 # ---------------------- Get everything ready -------------------------------
-$R_VERSION = "4.6.1"
+$R_VERSION = "4.5.1"
 $RSTUDIO_VERSION = "2026.09.0-174"
 $VSCODE_VERSION = "1.139.0"
 $CURL_VERSION = "8.22.0_2"
@@ -134,7 +134,7 @@ Copy-Item -Path "c:\RVSCode\R\bin\x64\Rlapack.dll" -Destination "c:\RVSCode\R\li
 & "C:\RVSCode\R\bin\R.exe" -e "install.packages('vscDebugger', repos = 'https://manuelhentschel.r-universe.dev')"
 
 & "C:\RVSCode\R\bin\R.exe" -e "install.packages('remotes', repos='https://cloud.r-project.org')"
-& "C:\RVSCode\R\bin\R.exe" -e "remotes::install_github("REditorSupport/vscode-R/sess")"
+& "C:\RVSCode\R\bin\R.exe" -e "remotes::install_github('REditorSupport/vscode-R/sess')"
 
 # ----------------- Install VSCode --- ZIP for portable ------------------
 <#Write-Output "Downloading VSCode..."
