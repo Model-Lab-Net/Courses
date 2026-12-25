@@ -171,9 +171,21 @@ $settingsJson = @"
     "editor.wordSeparators": "`~!@#%$^&*()=+[{]}\\|;:'\",<>/?",
     "r.plot.backend": "auto",
     "terminal.integrated.enablePersistentSessions": false,
+    "r.alwaysUseActiveTerminal": false,
+    "terminal.integrated.defaultProfile.windows": "R",
+    "terminal.integrated.profiles.windows": {
+        "R": {
+          "path": "C:\\RVSCode\\R\\bin\\R.exe",
+          "args": ["--no-save", "--no-restore"]
+        },
+        "PowerShell": {
+          "source": "PowerShell",
+          "icon": "terminal-powershell"
+        }
+    }
     "editor.hover.enabled": "off",
     "workbench.editor.enablePreview": false,
-    "r.alwaysUseActiveTerminal": true,
+    "r.alwaysUseActiveTerminal": false,
     "editor.hover.enabled": "off"
 }
 "@
