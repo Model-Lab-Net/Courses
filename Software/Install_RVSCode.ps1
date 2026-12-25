@@ -137,8 +137,12 @@ if (-not (Test-Path -Path "C:\temp\RVSCode.zip")) {
 
     New-Item -Path "C:\RVSCode" -ItemType Directory -Force
     # Expand-Archive -Path "C:\temp\vscode.zip" -DestinationPath "C:\RVSCode"
-    & "C:\temp\7zg.exe" x "C:\temp\vscode.zip" -o"C:\RVSCode" -y -mmt=on -bso0 -bsp0
+$7zArgs = @('x', 'C:\temp\vscode.zip', '-oC:\RVSCode', '-y', '-mmt=on', '-bso0', '-bsp0')
+$proc = Start-Process -FilePath "C:\temp\7z.exe" -ArgumentList $7zArgs -Wait -PassThru -NoNewWindow
 
+if ($proc.ExitCode -ne 0) {
+    throw "7-Zip failed to extract vscode.zip (ExitCode: $($proc.ExitCode))"
+}
 
 # Make folders for main course files
 New-Item -Path "C:\RVSCode\data\user-data\User" -ItemType Directory -Force
