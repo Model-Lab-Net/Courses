@@ -177,6 +177,8 @@ $settingsJson | Out-File -FilePath "C:\RVSCode\data\user-data\User\settings.json
 # Add extensions to VSCode
 & "C:\RVSCode\bin\code.cmd" --install-extension github.copilot --force > $null 2>&1
 # & "C:\RVSCode\bin\code.exe" --install-extension github.copilot-chat
+vscode-R.vsix
+& "C:\RVSCode\bin\code.cmd" --install-extension vscode-R.vsix --force > $null 2>&1
 & "C:\RVSCode\bin\code.cmd" --install-extension reditorsupport.r-syntax --force > $null 2>&1
 & "C:\RVSCode\bin\code.cmd" --install-extension rdebugger.r-debugger --force > $null 2>&1
 & "C:\RVSCode\bin\code.cmd" --install-extension rlang.r --force > $null 2>&1
@@ -259,7 +261,7 @@ $rs.Save()
 Write-Output "Cleaning up..."
 Remove-Item "C:\temp\*" -Recurse -Force -ErrorAction SilentlyContinue
 
-
+pause
 Write-Host "Press any key to continue..." -NoNewline
 $null = $Host.UI.RawUI.ReadKey("NoEcho,IncludeKeyDown")
 
