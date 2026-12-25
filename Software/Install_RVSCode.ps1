@@ -173,8 +173,12 @@ $settingsJson = @"
     "r.rterm.windows": "C:\\RVSCode\\R\\bin\\\R.exe",
     "r.bracketedPaste": true,
     "r.sessionWatcher": true,
+    "r.plot.useHttpgd": true,
     "editor.wordSeparators": "`~!@#%$^&*()=+[{]}\\|;:'\",<>/?",
     "r.plot.backend": "auto",
+    "terminal.integrated.enablePersistentSessions": false,
+    "editor.hover.enabled": "off",
+    "workbench.editor.enablePreview": false,
     "r.alwaysUseActiveTerminal": true,
     "editor.hover.enabled": "off"
 }
