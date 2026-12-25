@@ -187,7 +187,7 @@ $settingsJson | Out-File -FilePath "C:\RVSCode\data\user-data\User\settings.json
 & "C:\RVSCode\bin\code.cmd" --install-extension reditorsupport.r-syntax --force > $null 2>&1
 & "C:\RVSCode\bin\code.cmd" --install-extension rdebugger.r-debugger --force > $null 2>&1
 & "C:\RVSCode\bin\code.cmd" --install-extension rlang.r --force > $null 2>&1
-& "C:\RVSCode\bin\code.cmd" --install-extension pkief.material-icon-themer --force > $null 2>&1
+& "C:\RVSCode\bin\code.cmd" --install-extension pkief.material-icon-theme --force > $null 2>&1
 & "C:\RVSCode\bin\code.cmd" --install-extension esbenp.prettier-vscode --force > $null 2>&1
 & "C:\RVSCode\bin\code.cmd" --install-extension robinreiche.csv-grid-editor --force > $null 2>&1
 
@@ -195,8 +195,6 @@ $settingsJson | Out-File -FilePath "C:\RVSCode\data\user-data\User\settings.json
 
 # Download first script to initialize for course
 Invoke-WebRequest -Uri "https://raw.githubusercontent.com/Model-Lab-Net/Courses/refs/heads/main/Epi/!Initialize_R_for_Epi.Rmd" -OutFile "C:\RVSCode\Course\Initialize_R.Rmd"
-
-& "C:\temp\curl.exe" --progress-bar -o "C:\RVSCode\Course\Initialize_R.Rmd" "https://raw.githubusercontent.com/Model-Lab-Net/Courses/refs/heads/main/Epi/!Initialize_R_for_Epi.Rmd"
 #& "C:\temp\wget.exe" --no-verbose --show-progress -O "C:\RVSCode\Course\Initialize_R.Rmd" "https://raw.githubusercontent.com/Model-Lab-Net/Courses/refs/heads/main/Epi/!Initialize_R_for_Epi.Rmd"
 
 # Create shortcut link to Desktop
